@@ -1,0 +1,29 @@
+.building-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.building-grid--empty {
+  display: grid;
+  place-items: center;
+  min-height: 200px;
+  color: var(--text-muted);
+  border: 1px dashed var(--glass-border);
+  border-radius: var(--radius);
+  background: var(--glass);
+}
+
+.building-grid__item.is-selected .building-card {
+  border-color: var(--accent-soft);
+  box-shadow:
+    var(--shadow),
+    0 0 0 2px rgba(201, 137, 74, 0.4);
+}
+
+@media (max-width: 640px) {
+  .building-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
