@@ -7,15 +7,79 @@ Full-stack campus building explorer. All building names, images, coordinates, an
 - **Backend:** Express + Mongoose (+ in-memory MongoDB for local demo)
 - **Frontend:** React + Vite
 
-## Quick start
+## Setup (Windows)
+
+1. Extract the ZIP so you see this structure:
+
+```text
+ITM-UNIVERSITY-cursor-building-cards-bae3\
+  package.json          ← you must be in THIS folder
+  install.bat
+  backend\
+  frontend\
+  scripts\
+  README.md
+```
+
+2. Open PowerShell **in that folder** (the one that contains `package.json`):
+
+```powershell
+dir
+```
+
+You should see `package.json`, `backend`, and `frontend`.
+
+3. Install dependencies — pick one:
+
+```powershell
+# Option A (easiest on Windows)
+.\install.bat
+
+# Option B
+npm run install:all
+
+# Option C (manual)
+cd backend
+npm install
+cd ..\frontend
+npm install
+cd ..
+```
+
+4. Start the apps in **two** terminals:
+
+```powershell
+npm run dev:backend
+```
+
+```powershell
+npm run dev:frontend
+```
+
+5. Open http://localhost:5173
+
+### If you see `Missing script: "install:all"`
+
+You are in the wrong folder (or an incomplete download). Run:
+
+```powershell
+dir package.json
+type package.json
+```
+
+If `package.json` is missing / has no `install:all`, go up/down one folder until you find the root file that lists `backend` and `frontend`, or re-download the branch ZIP from GitHub.
+
+## Setup (Mac / Linux)
 
 ```bash
 npm run install:all
-npm run dev:backend   # http://localhost:5000
-npm run dev:frontend  # http://localhost:5173
+npm run dev:backend   # terminal 1 — http://localhost:5000
+npm run dev:frontend  # terminal 2 — http://localhost:5173
 ```
 
-Leave `MONGODB_URI` empty to use an in-memory database that auto-seeds 19 dummy buildings. For a real MongoDB:
+## Real MongoDB (optional)
+
+Leave `MONGODB_URI` empty to use an in-memory database that auto-seeds 19 dummy buildings.
 
 ```bash
 cp backend/.env.example backend/.env
