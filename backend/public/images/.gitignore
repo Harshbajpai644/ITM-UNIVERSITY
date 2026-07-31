@@ -1,0 +1,4 @@
+# Drop building photos here later, then set the matching path in MongoDB.
+# Example: library.jpg → image: "/images/library.jpg"
+*
+!.gitkeep

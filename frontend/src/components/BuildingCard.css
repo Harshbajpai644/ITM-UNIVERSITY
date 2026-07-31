@@ -1,0 +1,111 @@
+.building-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.85rem;
+  border-radius: calc(var(--radius) + 6px);
+  background: linear-gradient(
+    165deg,
+    rgba(255, 245, 230, 0.1),
+    rgba(42, 28, 18, 0.55) 55%,
+    rgba(28, 18, 12, 0.65)
+  );
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform 280ms ease,
+    border-color 280ms ease,
+    box-shadow 280ms ease,
+    background 280ms ease;
+}
+
+.building-card:focus-visible {
+  border-color: var(--accent-soft);
+  box-shadow:
+    var(--shadow),
+    0 0 0 3px rgba(201, 137, 74, 0.35);
+}
+
+.building-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.15rem 0.35rem 0.45rem;
+}
+
+.building-card__category {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.building-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--cream);
+}
+
+.building-card__description {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.building-card__coords {
+  margin: 0.15rem 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--sand);
+  opacity: 0.9;
+}
+
+.building-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+}
+
+.building-card__tags li {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--cream-muted);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 245, 230, 0.08);
+  border: 1px solid rgba(255, 236, 210, 0.18);
+}
+
+@media (hover: hover) {
+  .building-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 236, 210, 0.5);
+    box-shadow: 0 24px 48px rgba(8, 5, 3, 0.45);
+    background: linear-gradient(
+      165deg,
+      rgba(255, 245, 230, 0.16),
+      rgba(50, 34, 22, 0.65) 55%,
+      rgba(28, 18, 12, 0.7)
+    );
+  }
+}

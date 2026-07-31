@@ -1,0 +1,113 @@
+.building-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(145deg, rgba(255, 245, 230, 0.08), rgba(90, 60, 35, 0.25)),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 8px,
+      rgba(255, 236, 210, 0.03) 8px,
+      rgba(255, 236, 210, 0.03) 16px
+    );
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 8px 24px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  transition:
+    transform 280ms ease,
+    box-shadow 280ms ease,
+    border-color 280ms ease;
+}
+
+.building-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  border: 1.5px dashed rgba(243, 230, 212, 0.45);
+  margin: 8px;
+  z-index: 2;
+  transition: border-color 280ms ease, opacity 280ms ease;
+}
+
+.building-image--empty::before {
+  opacity: 1;
+}
+
+.building-image:not(.building-image--empty)::before {
+  opacity: 0;
+}
+
+.building-image__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.building-image__placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 1rem;
+  color: var(--cream-muted);
+  text-align: center;
+}
+
+.building-image__icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 999px;
+  color: var(--cream);
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  margin-bottom: 0.35rem;
+  transition: transform 280ms ease, background 280ms ease;
+}
+
+.building-image__label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--cream);
+}
+
+.building-image__hint {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sand);
+  opacity: 0.85;
+}
+
+@media (hover: hover) {
+  .building-card:hover .building-image {
+    transform: translateY(-3px) scale(1.01);
+    border-color: rgba(255, 236, 210, 0.55);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.25),
+      0 14px 32px rgba(0, 0, 0, 0.28);
+  }
+
+  .building-card:hover .building-image::before {
+    border-color: rgba(255, 236, 210, 0.7);
+  }
+
+  .building-card:hover .building-image__icon {
+    transform: scale(1.06);
+    background: rgba(255, 245, 230, 0.28);
+  }
+}
